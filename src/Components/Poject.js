@@ -1,11 +1,23 @@
 import React, { useEffect, useRef, useState } from "react";
-import { reactPortfolio, cyber, V2, python, reactFoodApp, reactNetflixGpt } from "../Utils/constants";
+import { cyber, V2, python, agentPortal, doctorPayout, reelCinema } from "../Utils/constants";
 
 const Project = () => {
   const [leftVisible, setLeftVisible] = useState(false);
   const leftRef = useRef(null);
   const [angle, setAngle] = useState(0);
   const projects = [
+    {
+      title: "Agent Portal (Nov 2025 – Present)",
+      description: agentPortal,
+    },
+    {
+      title: "Doctor Payout System (Sep – Nov 2025)",
+      description: doctorPayout,
+    },
+    {
+      title: "Reel Cinema — Movie Booking (2024 – 2025)",
+      description: reelCinema,
+    },
     {
       title: "CyberSafe (2022 - 2024)",
       description: cyber,
@@ -18,18 +30,18 @@ const Project = () => {
       title: "Vendor Management System (2022-2023)",
       description: python,
     },
-    {
-      title: "Portfolio (2024)",
-      description: reactPortfolio,
-    },
-    {
-      title: "Netflix Gemini GPT (2024)",
-      description: reactNetflixGpt,
-    },
-    {
-      title: "Food Ordering (2024)",
-      description: reactFoodApp,
-    },
+    // {
+    //   title: "Portfolio (2024)",
+    //   description: reactPortfolio,
+    // },
+    // {
+    //   title: "Netflix Gemini GPT (2024)",
+    //   description: reactNetflixGpt,
+    // },
+    // {
+    //   title: "Food Ordering (2024)",
+    //   description: reactFoodApp,
+    // },
   ];
 
   const totalProjects = projects.length;

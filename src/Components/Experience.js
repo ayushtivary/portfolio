@@ -53,7 +53,7 @@ const Experience = () => {
   const aboutText = exp;
   return (
     <div>
-      <div className="flex justify-center items-center mt-[15rem] ">
+      <div className="flex justify-center items-center mt-[20rem] ">
         <div className="relative w-8/12 h-[30rem]">
           <div
             ref={leftRef}

@@ -61,21 +61,20 @@ const Skills = () => {
   const ReactText = reactText;
   const NodeText = nodeTextmessage;
   return (
-    <div className="flex flex-col justify-center items-center space-y-20 mt-20">
+    <div className="flex flex-col justify-center items-center space-y-20 mt-4">
       {/* Skills Title */}
       <div
         ref={leftRef}
-        className={`transition-transform duration-1000 ease-in-out transform ${
+        className={`transition-transform duration-1000 ease-in-out transform mb-2 ${
           leftVisible
             ? "translate-x-0 opacity-100"
             : "-translate-x-full opacity-0"
-        } text-center items-center w-8/12`}
+        } text-center items-center w-full max-w-4xl px-6`}
       >
-        <div className="absolute animate-slide-in justify-center items-center text-center w-full mt-3 bg-black py-3 bg-opacity-80 rounded-full">
-          <h1 className="text-yellow-400 font-bold text-3xl z-10">
-            Competencies and Knowledge
-          </h1>
-        </div>
+        <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r mb-1 from-cyan-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
+          Competencies & Skills
+        </h1>
+        <div className="h-1 w-20 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto rounded-full" />
       </div>
 
       {/* Skill Images Layout */}
@@ -90,7 +89,7 @@ const Skills = () => {
         <div className="relative flex justify-center items-center w-full h-96 mt-[15%]">
           {/* Main Skill Logo */}
           <img
-            className="w-32 h-40 md:w-48 md:h-56 lg:w-60 lg:h-70 xl:w-70 xl:h-80 mt-12 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-600"
+            className="w-32 h-40 md:w-48 md:h-56 lg:w-60 lg:h-70 xl:w-70 xl:h-80 mt-16 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-600"
             src={skillLogoMain}
             alt="Main Skill"
           />
@@ -98,27 +97,27 @@ const Skills = () => {
           {/* Surrounding Images */}
           <div className="absolute flex justify-around items-center w-full h-full">
             {/* Top Image with Text */}
-            <div className="flex flex-col items-center absolute -top-[35%] left-1/2 transform -translate-x-1/2 ">
-              <h1 className="text-lg text-gray-300 p-10 font-poppins  text-md mb-2 z-10 bg-black bg-opacity-80 px-10 py-5 justify-around rounded-full">
-                {AngularText}
-              </h1>
+            <div className="flex flex-col items-center absolute -top-[60%] left-1/2 transform -translate-x-1/2 ">
+              <h1 className="text-lg text-white p-10 font-poppins  text-md mb-2 z-10 bg-black bg-opacity-80 px-10 py-5 justify-around rounded-full border-2 border-cyan-500/40 text-lg text-gray-200 leading-relaxed text-center font-light tracking-wide">
+                  {AngularText}
+                </h1>
               <img
-                className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 rounded-full border-2 mt-3 border-gray-400 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-100"
+                className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 rounded-full border-2 mt-3 border-gray-400 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-100 "
                 src={angular}
                 alt="Angular"
               />
             </div>
 
             {/* Top Right Image with Text */}
-            <div className="flex items-center absolute top-[25%] right-[8%] md:right-[22%] transform -translate-x-[18%]">
+            <div className="flex items-center absolute top-[15%]  md:right-[25%] transform -translate-x-[18%]">
               {/* Text */}
-              <h1 className="text-lg text-gray-300 p-10 font-poppins text-md ml-3 md:ml-6  bg-black bg-opacity-80  px-4 py-2 w-[50%] rounded-full -mb-[10%]">
-                {ReactText}
-              </h1>
+              <h1 className="text-lg text-white p-10 font-poppins text-md ml-3 md:ml-6  bg-black bg-opacity-80  px-5 py-2 w-[50%] rounded-full -mb-[10%] border-2 border-cyan-500/40 text-lg text-gray-200 leading-relaxed text-center font-light tracking-wide">
+                  {ReactText}
+                </h1>
 
               {/* Image */}
               <img
-                className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 rounded-full border-2 ml-3 -mb-10 border-gray-400 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-200"
+                className="h-14 w-14 md:h-16 md:w-16 lg:h-20 lg:w-20 rounded-full border-2 ml-3 -mb-12 border-gray-400 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-200"
                 src={react}
                 alt="React"
               />
@@ -127,9 +126,9 @@ const Skills = () => {
             {/* Bottom Right Image with Text */}
             <div className="flex items-center absolute bottom-0 left-[17%] -top-[25%] right-[15rem] md:right-[22%] transform -translate-x-1/2 translate-y-[38%]">
               {/* Text */}
-              <h1 className="text-lg text-gray-300 p-10 font-poppins   text-md z-10 bg-black bg-opacity-80   px-4 py-2 w-[70%] rounded-full -mb-5">
-                {gitText}
-              </h1>
+              <h1 className="text-lg text-white p-10 font-poppins   text-md z-10 bg-black bg-opacity-80   px-4 py-2 w-[70%] rounded-full -mb-5 border-2 border-cyan-500/40 text-lg text-gray-200 leading-relaxed text-center font-light tracking-wide">
+                  {gitText}
+                </h1>
 
               {/* Image */}
               <img
@@ -146,9 +145,9 @@ const Skills = () => {
                 src={node}
                 alt="node"
               />
-              <h1 className="text-lg text-gray-300 p-10 font-poppins  text-md mb-2 mt-2 z-10 bg-black bg-opacity-80  px-10 py-5 justify-around rounded-full">
-                {NodeText}
-              </h1>
+              <h1 className="text-lg text-white p-10 font-poppins  text-md mb-2 mt-2 z-10 bg-black bg-opacity-80  px-10 py-5 justify-around rounded-full border-2 border-cyan-500/40 text-lg text-gray-200 leading-relaxed text-center font-light tracking-wide">
+                  {NodeText}
+                </h1>
             </div>
 
             {/* Bottom Left Image with Text */}
@@ -161,9 +160,9 @@ const Skills = () => {
               />
 
               {/* Text */}
-              <h1 className="text-lg text-gray-300 p-10 font-poppins   text-md ml-3 md:ml-6  bg-black bg-opacity-80  px-4 py-2 w-[50%] rounded-full -mb-5">
-                {AwsText}
-              </h1>
+              <h1 className="text-lg text-white p-10 font-poppins   text-md ml-2 md:ml-2  bg-black bg-opacity-80  px-5 py-2 w-[60%] rounded-full -mb-5 border-2 border-cyan-500/40 text-lg text-gray-200 leading-relaxed text-center font-light tracking-wide">
+                  {AwsText}
+                </h1>
             </div>
 
             {/* Top Left Image with Text */}
@@ -176,9 +175,9 @@ const Skills = () => {
               />
 
               {/* Text */}
-              <h1 className="text-lg text-gray-300 p-10 font-poppins  text-md ml-3 md:ml-6 mt-2 md:mt-0 bg-black bg-opacity-80  px-4 py-2 w-[50%] rounded-full mb-5">
-                {PythonText}
-              </h1>
+              <h1 className="text-lg text-white p-10 font-poppins  text-md ml-3 md:ml-2 mt-2 md:mt-0 bg-black bg-opacity-80  px-4 py-2 w-[60%] rounded-full mb-5 border-2 border-cyan-500/40 text-lg text-gray-200 leading-relaxed text-center font-light tracking-wide">
+                  {PythonText}
+                </h1>
             </div>
           </div>
         </div>

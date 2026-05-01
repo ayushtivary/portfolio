@@ -143,3 +143,25 @@
 .rotate-button:hover {
   background-color: #0056b3;
 }
+
+/* Skills futuristic animations */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+@keyframes orbit-pulse {
+  0%, 100% { opacity: 0.08; transform: scale(1); }
+  50%       { opacity: 0.2;  transform: scale(1.04); }
+}
+@keyframes icon-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(34,211,238,0.3); }
+  50%       { box-shadow: 0 0 22px rgba(34,211,238,0.7); }
+}
+.animate-spin-slow       { animation: spin-slow    12s linear infinite; }
+.animate-spin-reverse    { animation: spin-reverse 18s linear infinite; }
+.skill-orbit-pulse       { animation: orbit-pulse  3s ease-in-out infinite; }
+.skill-icon-pulse        { animation: icon-pulse   2.5s ease-in-out infinite; }

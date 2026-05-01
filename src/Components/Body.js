@@ -8,7 +8,7 @@ import Footer from "./Footer";
 
 const Body = () => {
   return (
-<div className="h-screen w-screen bg-slate-900 overflow-y-auto overflow-x-hidden">
+    <div className="h-screen w-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-y-auto overflow-x-hidden">
   <div className="overflow-y-visible pointer-events-none"> {/* Add pointer-events-none here */}
     <ParticleBackground />
   </div>

@@ -5,34 +5,38 @@ const Home = () => {
   const aboutText = about;
 
   return (
-    <div>
-      <div className="flex justify-center items-center mt-[18%] ">
-        <div className="relative w-8/12 h-[30rem]">
-          <div className="-top-[40%] absolute animate-slide-in justify-center items-center text-center w-full  mt-3 bg-black py-3 bg-opacity-80 rounded-full">
-            <h1 className=" text-yellow-400 font-bold text-3xl z-10">
-              A Little About Myself
-            </h1>
+    <div className="min-h-screen w-full flex justify-center items-center py-20">
+      <div className="w-11/12 max-w-4xl">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent mb-3">
+            About Me
+          </h1>
+          <div className="h-1 w-20 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto rounded-full" />
+        </div>
+
+        {/* Content Container */}
+        <div className="relative">
+          {/* Profile Image */}
+          <div className="flex justify-center mb-8">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full blur-xl opacity-30" />
+              <img
+                className="w-48 h-48 rounded-full object-cover border-2 border-cyan-500/40 relative z-10"
+                src={img}
+                alt="profile"
+              />
+            </div>
           </div>
 
-          {/* Profile section*/}
-          <div className="justify-center items-center text-center ">
-            <img
-              className="w-30 h-40 rounded-full absolute justify-center -top-[20%] left-[42%] z-20 opacity-80"
-              src={img}
-              alt="profile"
-            />
-          </div>
-          <div className="absolute animate-slide-in inset-0 flex flex-col justify-start items-center px-12 bg-black bg-opacity-80 shadow-lg rounded-2xl overflow-scroll">
-            {/* About Section */}
-            <div className="w-full relative mt-20 overflow-y-auto text-ellipsis break-words ">
-              <h3 className="text-2xl text-gray-300 font-poppins text-justify space-x-6 ">
-                {aboutText}
-              </h3>
-            </div>
+          {/* About Card */}
+          <div className="bg-slate-900/50 backdrop-blur-xl border border-cyan-500/20 rounded-2xl p-10 shadow-2xl hover:border-cyan-500/40 transition-all duration-300">
+            <p className="text-lg text-gray-200 leading-relaxed text-center font-light tracking-wide">
+              {aboutText}
+            </p>
           </div>
         </div>
       </div>
-      <div></div>
     </div>
   );
 };
