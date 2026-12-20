@@ -1,5 +1,7 @@
 import React, { useRef, useEffect } from "react";
 
+const MAX_PARTICLES = 50; // dots shown across the whole app at once
+
 const ParticleBackground = () => {
   const canvasRef = useRef(null);
 
@@ -13,7 +15,7 @@ const ParticleBackground = () => {
 
     // Create particles
     const particles = [];
-    const numParticles = 100;
+    const numParticles = MAX_PARTICLES;
 
     for (let i = 0; i < numParticles; i++) {
       particles.push({
@@ -32,7 +34,7 @@ const ParticleBackground = () => {
       particles.forEach((particle) => {
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#67e8f9";
         ctx.fill();
         ctx.closePath();
       });
@@ -48,7 +50,7 @@ const ParticleBackground = () => {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(255, 255, 255, ${1 - distance / 100})`;
+            ctx.strokeStyle = `rgba(103, 232, 249, ${1 - distance / 100})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
             ctx.closePath();
@@ -87,6 +89,14 @@ const ParticleBackground = () => {
 
     // Handle user click to add new particle
     const handleClick = (event) => {
+      // Clicks on buttons, links and form fields should not add a dot
+      if (
+        event.target.closest(
+          "a, button, input, select, textarea, label, [role=tab], [role=button], [data-no-particles]"
+        )
+      ) {
+        return;
+      }
       const rect = canvas.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
@@ -102,6 +112,8 @@ const ParticleBackground = () => {
 
       // Add the new particle to the particles array
       particles.push(newParticle);
+      // Keep the total fixed at MAX_PARTICLES by dropping the oldest one
+      if (particles.length > MAX_PARTICLES) particles.shift();
 
       // Find the nearest particle to connect
       let nearestParticle = null;
@@ -125,7 +137,7 @@ const ParticleBackground = () => {
         ctx.beginPath();
         ctx.moveTo(newParticle.x, newParticle.y);
         ctx.lineTo(nearestParticle.x, nearestParticle.y);
-        ctx.strokeStyle = `rgba(255, 255, 255, ${1 - minDistance / 100})`;
+        ctx.strokeStyle = `rgba(103, 232, 249, ${1 - minDistance / 100})`;
         ctx.lineWidth = 0.5;
         ctx.stroke();
         ctx.closePath();
@@ -140,7 +152,12 @@ const ParticleBackground = () => {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="absolute w-screen h-screen  " />;
+  return (
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 w-full h-full pointer-events-none z-0"
+    />
+  );
 };
 
 export default ParticleBackground;

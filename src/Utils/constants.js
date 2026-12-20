@@ -1,26 +1,30 @@
 export const about =
-  "A skilled full-stack developer with 2 years of experience, specializing in front-end development and leadership. I have led multiple projects, focusing on creating optimized, secure code and adhering to best practices in Angular. I am passionate about delivering exceptional user experiences, and I have built industry-level applications featuring interactive UI/UX, a custom code editor, and support for multiple time zones. I have a strong background in cybersecurity, ensuring secure coding practices, and leveraging tools like AWS and AWS Secrets Manager. I also enjoy mentoring juniors, helping them grow in their roles while continuously resolving complex development challenges.";
+  "Full stack software engineer with 4.5 years full-time (5.5 including an internship) at Gemini Solutions, working mainly in React, Next.js, Node.js and Redux. I build features across the stack, use AI tools like GitHub Copilot every day to move faster on coding, debugging and docs, and break down complex requirements and production issues. I have added JWT login, role-based access and data encryption, fixed OWASP findings such as XSS, CSRF and injection, and mentor 5+ developers through code reviews and pair programming.";
 
 export const angularText =
-  " Intermediate Angular developer with 2 years' experience in building scalable apps, adhering to best practices, optimizing performance, using Git for version control, and mentoring juniors in Angular and advanced topics.";
+  "Experienced Angular developer with 2+ years building enterprise apps in TypeScript and RxJS, with lazy loading, code-splitting and change-detection tuning.";
 export const pythonText =
-  "Beginner to novice expert in Python, focusing on secure coding practices and application security.";
+  "Also worked with Python, including backend work with FastAPI and secure coding practices.";
 export const awstext =
-  "Experienced with AWS S3 for storage, EC2 for compute, Route 53 for DNS, and Secrets Manager for secure credentials.";
+  "AWS, Docker and Vercel for deployment, with Webpack for builds and AWS Secrets Manager for secure credentials.";
 export const reactText =
-  "Intermediate React developer with core understanding of state management, components, hooks, Redux, Tailwind CSS, and best coding practices.";
+  "React developer skilled in Next.js (SSR), Redux, Zustand, Context API, hooks, TypeScript and Tailwind CSS, with Jest and React Testing Library for tests.";
 export const gitText =
-  "Intermediate to advanced in Git: proficient with branching, rebasing, merging, resolving conflicts, and managing remotes.";
+  "Git and GitHub Actions for version control, branching, code reviews and CI/CD pipelines.";
 export const nodeTextmessage =
-  "Novice Node.js developer with basic knowledge of server-side scripting, APIs, and asynchronous programming.";
+  "Node.js, Express.js and NestJS for REST and GraphQL APIs, with PostgreSQL, MySQL, MongoDB and Redis for data.";
+
 export const exp =
-  "Since 2022, I have been working in my first company, where I have gained extensive experience in React, Angular, and Python projects. During this time, I have developed a deep understanding of cybersecurity practices, focusing on securing code and adhering to clean coding standards. My role also involved conducting thorough code reviews, ensuring that best practices were followed across all projects. In addition to my technical contributions, I have led sessions and mentored junior developers, sharing my knowledge and helping them grow in their careers. This experience has honed my skills in both development and leadership, allowing me to contribute effectively to complex projects while fostering a collaborative team environment.";
+  "Since July 2021 at Gemini Solutions Pvt. Ltd., Gurugram, I have built and maintained 4+ production web apps, mostly in React, Next.js and Node.js, from feature development through release. I cut page load time by 40% and improved app performance by 30% with code-splitting, lazy loading and render optimization, and set up a shared React component library with Redux state that cut new-screen build time by about 25%. I use AI tools daily, which cut my boilerplate time by about 35%. I work with product, design and backend teams in Scrum sprints, write the technical docs for what I ship, and mentor developers.";
+
 export const cyber =
-  "I built Angular and JavaScript/TypeScript applications, focusing on optimizing code, conducting security testing, and resolving bugs while adhering to Agile methodologies and Git practices. My work included implementing advanced features such as role-based access control, timezone management, a custom code editor, interactive and responsive UI/UX designs, and data streams for real-time data access. Additionally, I played a key role in mentoring junior developers, guiding them through best practices and advanced coding techniques.";
-export const V2 =
-  "I leveraged Angular to deliver high-quality code and crafted optimized solutions. I integrated responsive UI using Bootstrap, ensuring seamless user experiences across devices. My work involved utilizing Git for version control and collaboration, managing client delivery change requests (CRs) with strict adherence to timelines, and consistently delivering on project deadlines.";
-export const python =
-  "Worked as a backend developer using Python and FastAPI, where I focused on secure coding practices and conducted extensive security testing to safeguard the application. I integrated AWS Secrets Manager to securely manage sensitive data, ensuring robust protection against unauthorized access. My contributions helped optimize the codebase and enhance the security and reliability of the backend infrastructure.";
+  "Built enterprise Angular and TypeScript apps with RxJS, making them 25-40% faster with lazy loading, code-splitting and change-detection tuning. Shipped a reusable UI library so new features went out faster, and added JWT login, role-based access and data encryption, fixing OWASP findings including XSS, CSRF and injection.";
+export const agentPortal =
+  "Built the portal from scratch in React, Node.js and TypeScript, including login and payments. Redux state and a shared component setup cut UI integration work between teams by 40%.";
+export const doctorPayout =
+  "Rewrote the payout module in React and TypeScript with Webpack, using code-splitting and dynamic imports. It now runs 35% faster.";
+export const reelCinema =
+  "Full-stack booking app built with React, Node.js, Redux and PostgreSQL. Includes Stripe payments, response caching and tuned SQL queries, and handles peak-hour traffic with a PageSpeed score above 70.";
 export const reactFoodApp =
   "Transitioned from a beginner to an advanced React developer by mastering functional components, hooks, and best practices. I implemented Redux for efficient state management, optimized performance with memoization, and seamlessly integrated APIs, enhancing the app's responsiveness and interactivity.";
 export const reactNetflixGpt =
