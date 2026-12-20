@@ -44,7 +44,7 @@
   align-items: center;
   justify-content: center;
   height: 100vh;
-  perspective: 1000px;
+  perspective: 2400px;
 }
 
 .carousel {
@@ -116,7 +116,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 3.5rem;
   color: #e2e8f0;
 }
 
@@ -189,3 +189,194 @@
     transition: none;
   }
 }
+
+/* Mobile 3D flip cards */
+.flip-card {
+  position: relative;
+  perspective: 1000px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.flip-face--back {
+  transform: rotateY(180deg);
+}
+
+.flip-card:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.6);
+  outline-offset: 4px;
+  border-radius: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner,
+  .flip-card {
+    transition: none;
+  }
+}
+
+/* Mobile carousel: 3D depth, float, glass faces and light sweep */
+@keyframes float-card {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-card {
+  animation: float-card 6s ease-in-out infinite;
+}
+
+.float-card.is-flipped {
+  animation-play-state: paused;
+}
+
+.cover-face {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(8, 47, 73, 0.72));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 40px rgba(34, 211, 238, 0.18), 0 24px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cover-face--back {
+  background: linear-gradient(160deg, rgba(8, 47, 73, 0.95), rgba(15, 23, 42, 0.98));
+}
+
+.sheen {
+  overflow: hidden;
+}
+
+.sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transform: skewX(-20deg);
+  animation: sheen 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen {
+  0%, 55% { left: -75%; }
+  100% { left: 125%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-card,
+  .sheen::after {
+    animation: none;
+  }
+}
+
+/* 3D site styling: perspective floor and raised headings */
+.grid-floor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 600px;
+}
+
+.grid-floor__plane {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 90%;
+  transform: rotateX(68deg);
+  transform-origin: bottom;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.2) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(to top, black 10%, transparent 75%);
+  -webkit-mask-image: linear-gradient(to top, black 10%, transparent 75%);
+  animation: grid-move 6s linear infinite;
+}
+
+@keyframes grid-move {
+  from { background-position: 0 0; }
+  to { background-position: 0 60px; }
+}
+
+.pill-3d {
+  transform: translateZ(30px);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 28px rgba(34, 211, 238, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-floor__plane { animation: none; }
+}
+
+/* Desktop stage: panels share one screen and change in place */
+.stage-panel [class*="mt-["],
+.stage-panel [class*="mb-["] {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.stage-panel .carousel-container {
+  height: 72vh;
+}
+
+/* Desktop stage: headings, cards and images flow normally inside each panel */
+.stage-panel .animate-slide-in.rounded-full {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  max-width: 56rem;
+  margin: 0 auto 2rem !important;
+}
+
+.stage-panel .animate-slide-in.rounded-2xl {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: 56rem;
+  height: auto !important;
+  margin: 0 auto !important;
+}
+
+.stage-panel img.object-cover.rounded-full {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  margin: 0 auto 1.5rem !important;
+}
+
+/* Leave room under the Skills title for the orbiting bubbles */
+/* Every panel's content is centred: drop the section-level top margins */
+.stage-panel .relative.z-10 > * {
+  margin-top: 0 !important;
+}
+

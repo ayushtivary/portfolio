@@ -1,0 +1,79 @@
+/* Experience: 3D card entrance, drawn rule, glowing metrics, floating logo */
+
+/* Entrance: the card folds in from above and settles flat */
+.exp-enter {
+  opacity: 0;
+  transform: perspective(1200px) rotateX(-28deg) translateY(70px);
+  transform-origin: 50% 0%;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s,
+    opacity 1s ease-out 0.15s;
+}
+
+.exp-enter.is-in {
+  opacity: 1;
+  transform: perspective(1200px) rotateX(0deg) translateY(0);
+}
+
+/* Idle glow that slowly breathes around the card */
+.exp-card {
+  animation: exp-breathe 5s ease-in-out infinite;
+}
+
+@keyframes exp-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(34, 211, 238, 0), 0 25px 50px -12px rgba(8, 145, 178, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px -6px rgba(34, 211, 238, 0.35), 0 25px 50px -12px rgba(8, 145, 178, 0.35);
+  }
+}
+
+/* Logo plate: light background so the dark logo text reads, floating gently */
+.exp-logo {
+  animation: exp-float 6s ease-in-out infinite;
+}
+
+@keyframes exp-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+/* Line under the date draws out once the card is in */
+.exp-rule {
+  background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+  transform: scaleX(0);
+  transition: transform 1.2s ease-out 0.6s;
+}
+
+.exp-enter.is-in .exp-rule {
+  transform: scaleX(1);
+}
+
+/* Percentages in the description glow */
+.exp-metric {
+  color: #67e8f9;
+  font-weight: 600;
+  animation: exp-glow 3s ease-in-out infinite;
+}
+
+@keyframes exp-glow {
+  0%, 100% { text-shadow: 0 0 4px rgba(34, 211, 238, 0.2); }
+  50% { text-shadow: 0 0 14px rgba(34, 211, 238, 0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-enter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .exp-card,
+  .exp-logo,
+  .exp-metric {
+    animation: none;
+  }
+  .exp-rule {
+    transform: scaleX(1);
+    transition: none;
+  }
+}

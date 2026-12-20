@@ -1,0 +1,16 @@
+/* About: spinning gradient ring around the avatar */
+.about-ring {
+  background: conic-gradient(from 0deg, #22d3ee, #0ea5e9, #67e8f9, #0891b2, #22d3ee);
+  animation: about-spin 9s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.35));
+}
+
+@keyframes about-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-ring {
+    animation: none;
+  }
+}
