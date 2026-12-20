@@ -1,8 +1,8 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.5b4cb408.css",
-    "main.js": "/portfolio/static/js/main.3ca71394.js",
-    "static/js/488.71e63b53.chunk.js": "/portfolio/static/js/488.71e63b53.chunk.js",
+    "main.css": "/portfolio/static/css/main.bc8c10d0.css",
+    "main.js": "/portfolio/static/js/main.f60554aa.js",
+    "static/js/453.1407b060.chunk.js": "/portfolio/static/js/453.1407b060.chunk.js",
     "static/media/profile.jpeg": "/portfolio/static/media/profile.eb424873262009cf46a6.jpeg",
     "static/media/React.png": "/portfolio/static/media/React.aabac0a5cb3e537f45cb.png",
     "static/media/Gemini_Logo_2.1acba111.svg": "/portfolio/static/media/Gemini_Logo_2.1acba111.fed7c613bb39aaa097823c8aaa08b445.svg",
@@ -10,12 +10,12 @@
     "static/media/Git.png": "/portfolio/static/media/Git.1a3ef85994e2f936e92f.png",
     "static/media/Pyhton.png": "/portfolio/static/media/Pyhton.98d40f247c95d5c42ac7.png",
     "index.html": "/portfolio/index.html",
-    "main.5b4cb408.css.map": "/portfolio/static/css/main.5b4cb408.css.map",
-    "main.3ca71394.js.map": "/portfolio/static/js/main.3ca71394.js.map",
-    "488.71e63b53.chunk.js.map": "/portfolio/static/js/488.71e63b53.chunk.js.map"
+    "main.bc8c10d0.css.map": "/portfolio/static/css/main.bc8c10d0.css.map",
+    "main.f60554aa.js.map": "/portfolio/static/js/main.f60554aa.js.map",
+    "453.1407b060.chunk.js.map": "/portfolio/static/js/453.1407b060.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.5b4cb408.css",
-    "static/js/main.3ca71394.js"
+    "static/css/main.bc8c10d0.css",
+    "static/js/main.f60554aa.js"
   ]
 }
