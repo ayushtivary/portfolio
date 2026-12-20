@@ -1,4 +1,7 @@
 import React, { useRef, useEffect, useState } from "react";
+import FlipCard from "./FlipCard";
+import { useTilt } from "../Utils/useTilt";
+import "./Skills.css";
 import skillLogoMain from "../Assests/Image1.png";
 import python from "../Assests/Pyhton.png";
 import angular from "../Assests/Angular.png";
@@ -12,12 +15,67 @@ import { awstext } from "../Utils/constants";
 import { reactText } from "../Utils/constants";
 import { gitText } from "../Utils/constants";
 import { nodeTextmessage } from "../Utils/constants";
+
+// One skill: an outer wrapper swings in from its side (entrance), and the
+// inner card tilts toward the pointer (hover). Reversed cards put the text
+// on the left so the logos face the centre image.
+const SkillItem = ({ img, alt, title, text, reverse = false, visible, delay }) => {
+  const { ref, onPointerMove, onPointerLeave } = useTilt(8);
+  const side = reverse ? 1 : -1; // left column swings in from the left, right from the right
+  return (
+    <div
+      className={`skill-enter ${visible ? "is-in" : ""}`}
+      style={{
+        "--d": `${delay}ms`,
+        "--rot": `${side * 60}deg`,
+        "--x": `${side * -50}px`,
+      }}
+    >
+      <div
+        ref={ref}
+        onPointerMove={(event) => {
+          onPointerMove(event);
+          // Feed the pointer position to the card's spotlight
+          const el = ref.current;
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${event.clientX - r.left}px`);
+          el.style.setProperty("--my", `${event.clientY - r.top}px`);
+        }}
+        onPointerLeave={onPointerLeave}
+        style={{ "--bob-d": `${delay * 5}ms` }}
+        className={`skill-card skill-card--idle group relative flex items-center gap-4 rounded-2xl border border-cyan-400/10 bg-slate-900/80 p-4 shadow-lg shadow-cyan-950/40 hover:border-cyan-400/40 ${
+          reverse ? "flex-row-reverse text-right" : "text-left"
+        }`}
+      >
+        {/* Light effects live in their own clipped layer, so the 3D icon still pops out */}
+        <div className="skill-card__fx" aria-hidden="true" />
+        <div className="skill-card__icon relative shrink-0">
+          <div className="absolute inset-0 rounded-full bg-cyan-400/20 blur-md transition-all duration-300 group-hover:bg-cyan-400/40" />
+          <img
+            src={img}
+            alt={alt}
+            className="relative h-14 w-14 lg:h-16 lg:w-16 rounded-full border-2 border-cyan-400/40 bg-slate-950 object-cover"
+          />
+        </div>
+        <div className="min-w-0">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-300 mb-1">
+            {title}
+          </p>
+          <p className="text-slate-200 text-sm lg:text-[15px] leading-snug">{text}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Skills = () => {
   const [leftVisible, setLeftVisible] = useState(false);
-  const [rightVisible, setRightVisible] = useState(false);
 
   const leftRef = useRef(null);
   const rightRef = useRef(null);
+  const [inView, setInView] = useState(false);
+  const orbitRef = useRef(null);
 
   useEffect(() => {
     const leftObserver = new IntersectionObserver(
@@ -35,7 +93,7 @@ const Skills = () => {
       (entries) => {
         const entry = entries[0];
         if (entry.isIntersecting) {
-          setRightVisible(true);
+          setInView(true);
           rightObserver.unobserve(entry.target); // Stop observing once it becomes visible
         }
       },
@@ -55,133 +113,95 @@ const Skills = () => {
     };
   }, []);
 
-  const AngularText = angularText;
-  const PythonText = pythonText;
-  const AwsText = awstext;
-  const ReactText = reactText;
-  const NodeText = nodeTextmessage;
+  const skills = [
+    { img: angular, alt: "Angular", title: "Angular", text: angularText },
+    { img: react, alt: "React", title: "React", text: reactText },
+    { img: git, alt: "Git", title: "Git & CI/CD", text: gitText },
+    { img: node, alt: "Node.js", title: "Node.js", text: nodeTextmessage },
+    { img: aws, alt: "AWS", title: "AWS & DevOps", text: awstext },
+    { img: python, alt: "Python", title: "Python", text: pythonText },
+  ];
+  const leftSkills = skills.slice(0, 3);
+  const rightSkills = skills.slice(3);
+
   return (
-    <div className="flex flex-col justify-center items-center space-y-20 mt-4">
+    <div className="flex flex-col justify-center items-center space-y-10 md:space-y-12 mt-20 px-4 md:px-0">
       {/* Skills Title */}
       <div
         ref={leftRef}
-        className={`transition-transform duration-1000 ease-in-out transform mb-2 ${
+        className={`transition-transform duration-1000 ease-in-out transform ${
           leftVisible
             ? "translate-x-0 opacity-100"
-            : "-translate-x-full opacity-0"
-        } text-center items-center w-full max-w-4xl px-6`}
+            : "md:-translate-x-full opacity-0"
+        } text-center items-center w-8/12`}
       >
-        <div className="absolute animate-slide-in justify-center items-center text-center w-full mt-3 bg-slate-900 py-3 bg-opacity-35 rounded-full">
-          <h1 className="text-cyan-300 font-semibold text-3xl tracking-tight z-10">
+        <div className="relative md:absolute animate-slide-in justify-center items-center text-center w-full mt-3 bg-slate-900 py-3 bg-opacity-35 rounded-full pill-3d">
+          <h1 className="text-cyan-300 font-semibold text-2xl md:text-3xl tracking-tight z-10">
             Competencies and Knowledge
           </h1>
         </div>
       </div>
 
-      {/* Skill Images Layout */}
+      {/* Desktop: three columns with a 3D hero in the middle; nothing absolutely positioned */}
       <div
         ref={rightRef}
-        className={`transition-transform duration-1000 ease-in-out transform ${
-          rightVisible
-            ? "translate-x-0 opacity-100"
-            : "translate-x-full opacity-0"
-        } text-center items-center w-3/4`}
+        className="w-full max-w-5xl mx-auto hidden md:flex items-center justify-between gap-8 [perspective:1200px]"
       >
-        <div className="relative flex justify-center items-center w-full h-96 mt-[15%]">
-          {/* Main Skill Logo */}
-          <img
-            className="w-32 h-40 md:w-48 md:h-56 lg:w-60 lg:h-70 xl:w-70 xl:h-80 mt-16 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-600"
-            src={skillLogoMain}
-            alt="Main Skill"
-          />
+        <div className="flex flex-col gap-6 w-[40%]">
+          {leftSkills.map((s, i) => (
+            <SkillItem
+              key={s.title}
+              img={s.img}
+              alt={s.alt}
+              title={s.title}
+              text={s.text}
+              reverse
+              visible={inView}
+              delay={i * 160}
+            />
+          ))}
+        </div>
 
-          {/* Surrounding Images */}
-          <div className="absolute flex justify-around items-center w-full h-full">
-            {/* Top Image with Text */}
-            <div className="flex flex-col items-center absolute -top-[35%] left-1/2 transform -translate-x-1/2 ">
-              <h1 className="text-slate-200 text-md mb-2 z-10 bg-slate-900 bg-opacity-20 px-10 py-5 justify-around rounded-full">
-                {AngularText}
-              </h1>
-              <img
-                className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 rounded-full border-2 mt-3 border-cyan-400/40 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-100"
-                src={angular}
-                alt="Angular"
-              />
-            </div>
-
-            {/* Top Right Image with Text */}
-            <div className="flex items-center absolute top-[15%]  md:right-[25%] transform -translate-x-[18%]">
-              {/* Text */}
-              <h1 className="text-slate-200 text-md ml-3 md:ml-6  bg-slate-900 bg-opacity-20 px-4 py-2 w-[50%] rounded-full -mb-[10%]">
-                {ReactText}
-              </h1>
-
-              {/* Image */}
-              <img
-                className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 rounded-full border-2 ml-3 -mb-10 border-cyan-400/40 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-200"
-                src={react}
-                alt="React"
-              />
-            </div>
-
-            {/* Bottom Right Image with Text */}
-            <div className="flex items-center absolute bottom-0 left-[17%] -top-[25%] right-[15rem] md:right-[22%] transform -translate-x-1/2 translate-y-[38%]">
-              {/* Text */}
-              <h1 className="text-slate-200 text-md z-10 bg-slate-900 bg-opacity-20  px-4 py-2 w-[70%] rounded-full -mb-5">
-                {gitText}
-              </h1>
-
-              {/* Image */}
-              <img
-                className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 rounded-full border-2 ml-3 border-cyan-400/40 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-300"
-                src={git}
-                alt="git"
-              />
-            </div>
-
-            {/* bottom Image with Text */}
-            <div className="flex flex-col items-center absolute top-[23rem] left-1/2 transform -translate-x-1/2 ">
-              <img
-                className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 rounded-full border-2 mt-3 border-cyan-400/40 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-100"
-                src={node}
-                alt="node"
-              />
-              <h1 className="text-slate-200 text-md mb-2 mt-2 z-10 bg-slate-900 bg-opacity-20 px-10 py-5 justify-around rounded-full">
-                {NodeText}
-              </h1>
-            </div>
-
-            {/* Bottom Left Image with Text */}
-            <div className="flex items-center absolute bottom-[15%] left-[15%] md:left-[22%] transform translate-x-1/2 translate-y-1/2  flex-col px-10 md:flex-row">
-              {/* Image */}
-              <img
-                className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 rounded-full border-2 border-cyan-400/40 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-400"
-                src={aws}
-                alt="AWS"
-              />
-
-              {/* Text */}
-              <h1 className="text-slate-200 text-md ml-3 md:ml-6  bg-slate-900 bg-opacity-20 px-4 py-2 w-[50%] rounded-full -mb-5">
-                {AwsText}
-              </h1>
-            </div>
-
-            {/* Top Left Image with Text */}
-            <div className="items-center absolute top-[45%] left-[29%]  transform -translate-y-3/4 translate-x-1/2 flex flex-col px-10 md:flex-row">
-              {/* Image */}
-              <img
-                className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 rounded-full border-2 border-cyan-400/40 bg-opacity-15 transition-transform duration-1000 ease-in-out transform delay-500"
-                src={python}
-                alt="Python"
-              />
-
-              {/* Text */}
-              <h1 className="text-slate-200 text-md ml-3 md:ml-6 mt-2 md:mt-0 bg-slate-900 bg-opacity-20 px-4 py-2 w-[50%] rounded-full mb-5">
-                {PythonText}
-              </h1>
-            </div>
+        {/* Centre hero: two tilted orbit rings around a floating, turning logo */}
+        <div className="relative shrink-0 flex items-center justify-center" ref={orbitRef}>
+          <div className="absolute w-80 h-80 rounded-full bg-cyan-400/10 blur-3xl" />
+          <div className="skill-hero flex items-center justify-center">
+            <div className="skill-ring" />
+            <div className="skill-ring skill-ring--b" />
+            <img
+              className="skill-hero__img relative w-40 h-48 lg:w-52 lg:h-60 object-contain"
+              src={skillLogoMain}
+              alt="Main Skill"
+            />
           </div>
         </div>
+
+        <div className="flex flex-col gap-6 w-[40%]">
+          {rightSkills.map((s, i) => (
+            <SkillItem
+              key={s.title}
+              img={s.img}
+              alt={s.alt}
+              title={s.title}
+              text={s.text}
+              visible={inView}
+              delay={i * 160 + 80}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Mobile skill cards: tap to flip */}
+      <div className="md:hidden w-full max-w-md grid grid-cols-1 gap-4">
+        {skills.map((skill) => (
+          <FlipCard
+            key={skill.title}
+            icon={skill.img}
+            iconAlt={skill.alt}
+            title={skill.title}
+            back={skill.text}
+          />
+        ))}
       </div>
     </div>
   );

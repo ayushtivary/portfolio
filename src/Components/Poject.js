@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import MobileProjects from "./MobileProjects";
 import {
   cyber,
   agentPortal,
@@ -23,24 +24,38 @@ const COUNT = projects.length;
 const STEP = 360 / COUNT; // degrees between cards on the ring
 const RADIUS = 340; // px distance of each card from the centre of the ring
 const ROTATE_MS = 6000; // time between automatic rotations
-const MAX_DOTS = 7; // most dots shown at once, however many projects there are
 const STEP_MS = 1000; // time to move one card, so every move runs at the same speed
+const DRAG_THRESHOLD = 40; // px a drag must travel to change card
+const DEG_PER_PX = 0.2; // how far the ring follows the pointer while dragging
+const DRAG_START = 20; // px a press must travel before it counts as a drag; smaller moves stay a click
 
 const mod = (n, m) => ((n % m) + m) % m;
+const pad = (n) => String(n).padStart(2, "0");
 
 const Project = () => {
   const [rotation, setRotation] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true); // user's play/pause choice
+  const [isPlaying] = useState(true); // user's play/pause choice
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [inView, setInView] = useState(true);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 }); // mouse parallax tilt
+  const [dragDeg, setDragDeg] = useState(0); // live rotation while dragging
+  const [isDragging, setIsDragging] = useState(false);
   const [resetKey, setResetKey] = useState(0);
   const [duration, setDuration] = useState(STEP_MS); // restarts the timer after a manual move
 
   const sectionRef = useRef(null);
+  const dragRef = useRef({ active: false, startX: 0, lastX: 0 });
+  const suppressClickRef = useRef(false); // true right after a drag, so it is not also a click
 
   const activeIndex = mod(Math.round(-rotation / STEP), COUNT);
+
+  // How far a card is from the front (0 = front, 3 = furthest back)
+  const depthOf = (index) => {
+    const half = Math.floor(COUNT / 2);
+    return Math.abs(mod(index - activeIndex + half, COUNT) - half);
+  };
 
   // Turn the carousel by the shortest route to the target card
   const goTo = (target) => {
@@ -78,7 +93,7 @@ const Project = () => {
   }, []);
 
   const autoRotate =
-    isPlaying && !isHovered && !isFocused && inView && !reduceMotion;
+    isPlaying && !isHovered && !isFocused && !isDragging && inView && !reduceMotion;
 
   useEffect(() => {
     if (!autoRotate) return undefined;
@@ -88,6 +103,52 @@ const Project = () => {
     }, ROTATE_MS);
     return () => clearInterval(id);
   }, [autoRotate, resetKey]);
+
+  // Drag / swipe on the ring
+  const onPointerDown = (event) => {
+    if (event.button !== 0) return;
+    dragRef.current = { active: true, startX: event.clientX, lastX: event.clientX };
+    suppressClickRef.current = false;
+  };
+
+  const onPointerMove = (event) => {
+    // Feed the pointer position to the spotlight on whichever card is under it
+    const hovered = event.target.closest ? event.target.closest(".card") : null;
+    if (hovered) {
+      const cr = hovered.getBoundingClientRect();
+      hovered.style.setProperty("--mx", `${event.clientX - cr.left}px`);
+      hovered.style.setProperty("--my", `${event.clientY - cr.top}px`);
+    }
+    const r = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - r.left) / r.width - 0.5;
+    const y = (event.clientY - r.top) / r.height - 0.5;
+    setTilt({ x: x * 14, y: -y * 10 });
+
+    const drag = dragRef.current;
+    if (!drag.active) return;
+    drag.lastX = event.clientX;
+    const dx = event.clientX - drag.startX;
+    if (Math.abs(dx) > DRAG_START) {
+      if (!isDragging) setIsDragging(true);
+      setDragDeg(dx * DEG_PER_PX);
+    }
+  };
+
+  const endDrag = () => {
+    const drag = dragRef.current;
+    if (!drag.active) return;
+    drag.active = false;
+    if (isDragging) {
+      suppressClickRef.current = true;
+      const dx = drag.lastX - drag.startX;
+      setIsDragging(false);
+      setDragDeg(0);
+      if (Math.abs(dx) > DRAG_THRESHOLD) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }
+  };
 
   const onKeyDown = (event) => {
     if (event.key === "ArrowRight") {
@@ -99,133 +160,135 @@ const Project = () => {
     }
   };
 
-  // Show a fixed-size window of dots that follows the active project
-  const dotCount = Math.min(COUNT, MAX_DOTS);
-  const dotStart = Math.min(
-    Math.max(activeIndex - Math.floor(dotCount / 2), 0),
-    COUNT - dotCount
-  );
-  const dotIndices = Array.from({ length: dotCount }, (_, i) => dotStart + i);
-
-  const counter = `${String(activeIndex + 1).padStart(2, "0")} / ${String(
-    COUNT
-  ).padStart(2, "0")}`;
+  const navBtn =
+    "w-11 h-11 rounded-full border border-cyan-400/40 bg-slate-900/70 text-cyan-300 text-xl leading-none flex items-center justify-center shadow-lg shadow-cyan-900/30 hover:bg-cyan-400/20 hover:border-cyan-300 hover:scale-110 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300";
 
   return (
     <>
-      <div className="flex justify-center items-center mt-[10rem]">
-        <div className="relative w-8/12 h-auto">
-          <div className="-top-[40%] w-full absolute animate-slide-in justify-center items-center text-center mt-3 bg-slate-900 py-3 bg-opacity-80 rounded-full">
-            <h1 className="text-cyan-300 font-semibold text-3xl tracking-tight z-10">
+      <div className="flex justify-center items-center mt-20 md:mt-[10rem] px-4 md:px-0">
+        <div className="relative w-full md:w-8/12 h-auto">
+          <div className="relative md:absolute md:-top-[40%] w-full animate-slide-in justify-center items-center text-center mt-3 bg-slate-900 py-3 bg-opacity-80 rounded-full pill-3d">
+            <h1 className="text-cyan-300 font-semibold text-2xl md:text-3xl tracking-tight z-10">
               Project Portfolio
             </h1>
           </div>
         </div>
       </div>
 
-      <section
-        ref={sectionRef}
-        className="carousel-container mt-[10rem] mb-[5rem]"
-        aria-roledescription="carousel"
-        aria-label="Projects"
-        data-no-particles
-        tabIndex={0}
-        onKeyDown={onKeyDown}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onFocus={() => setIsFocused(true)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            setIsFocused(false);
-          }
-        }}
-      >
-        <div
-          className="carousel"
-          style={{
-            transform: `rotateY(${rotation}deg)`,
-            transition: `transform ${duration}ms ease`,
+      <div className="hidden md:block">
+        <section
+          ref={sectionRef}
+          className="carousel-container mt-[10rem] mb-[5rem] select-none"
+          aria-roledescription="carousel"
+          aria-label="Projects"
+          data-no-particles
+          tabIndex={0}
+          onKeyDown={onKeyDown}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => {
+            setIsHovered(false);
+            setTilt({ x: 0, y: 0 });
+            endDrag();
+          }}
+          onMouseMove={onPointerMove}
+          onPointerDown={onPointerDown}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onFocus={() => setIsFocused(true)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setIsFocused(false);
+            }
           }}
         >
-          {projects.map((project, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <div
-                className="carousel__face"
-                key={project.title}
-                style={{
-                  transform: `rotateY(${index * STEP}deg) translateZ(${RADIUS}px)`,
-                }}
-                onClick={() => !isActive && goTo(index)}
-              >
-                <div
-                  className={`card ${isActive ? "is-active" : ""}`}
-                  aria-current={isActive ? "true" : undefined}
-                >
-                  <h1 className="card-title text-base text-white font-semibold tracking-tight mt-3 pt-3 text-center px-3">
-                    {project.title}
-                  </h1>
-                  <p className="card-description text-sm text-slate-300 leading-relaxed px-8 text-left overflow-y-auto break-words">
-                    {project.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="carousel-controls">
-          <button
-            type="button"
-            className="carousel-btn"
-            onClick={goPrev}
-            aria-label="Previous project"
+          <div
+            style={{
+              transform: `rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
+              transformStyle: "preserve-3d",
+              transition: "transform 0.6s ease-out",
+            }}
           >
-            &#8249;
-          </button>
-
-          <div className="carousel-dots" role="tablist" aria-label="Choose project">
-            {dotIndices.map((index) => {
-              const project = projects[index];
-              return (
-              <button
-                key={index}
-                type="button"
-                role="tab"
-                aria-selected={index === activeIndex}
-                aria-label={`Show ${project.title}`}
-                className={`carousel-dot ${
-                  index === activeIndex ? "is-active" : ""
-                }`}
-                onClick={() => goTo(index)}
-              />
-              );
-            })}
+            <div
+              className="carousel"
+              style={{
+                transform: `rotateY(${rotation + dragDeg}deg)`,
+                transition: isDragging
+                  ? "none"
+                  : `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+                cursor: isDragging ? "grabbing" : "grab",
+              }}
+            >
+              {projects.map((project, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <div
+                    className="carousel__face"
+                    key={project.title}
+                    style={{
+                      transform: `rotateY(${index * STEP}deg) translateZ(${RADIUS}px)`,
+                      opacity: 1 - depthOf(index) * 0.2,
+                      filter: `blur(${depthOf(index) * 1.2}px)`,
+                    }}
+                    onClick={() => {
+                      if (suppressClickRef.current) {
+                        suppressClickRef.current = false;
+                        return;
+                      }
+                      if (!isActive) goTo(index);
+                    }}
+                  >
+                    <div
+                      className={`card ${isActive ? "is-active" : ""}`}
+                      aria-current={isActive ? "true" : undefined}
+                    >
+                      <span className="mt-4 font-mono text-[11px] tracking-[0.25em] text-cyan-300/80">
+                        PROJECT {pad(index + 1)}
+                      </span>
+                      <div className="mt-2 h-1 w-14 rounded-full bg-gradient-to-r from-cyan-400 to-sky-500" />
+                      <h1 className="card-title text-base text-white font-semibold tracking-tight mt-4 text-center px-3">
+                        {project.title}
+                      </h1>
+                      <p className="card-description text-sm text-slate-300 leading-relaxed px-8 text-left overflow-y-auto break-words">
+                        {project.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          <button
-            type="button"
-            className="carousel-btn"
-            onClick={goNext}
-            aria-label="Next project"
-          >
-            &#8250;
-          </button>
+          {/* Controls live in normal 2D layout below the ring, so they always receive clicks */}
+          <div className="relative z-20 flex items-center gap-6 mt-6">
+            <button
+              type="button"
+              className={navBtn}
+              onClick={goPrev}
+              aria-label="Previous project"
+            >
+              ‹
+            </button>
+            <span className="font-mono text-xs tracking-[0.3em] text-cyan-300 min-w-[4.5rem] text-center">
+              {pad(activeIndex + 1)} / {pad(COUNT)}
+            </span>
+            <button
+              type="button"
+              className={navBtn}
+              onClick={goNext}
+              aria-label="Next project"
+            >
+              ›
+            </button>
+          </div>
 
-          <button
-            type="button"
-            className="carousel-btn carousel-btn--wide"
-            onClick={() => setIsPlaying((p) => !p)}
-            aria-pressed={!isPlaying}
-          >
-            {isPlaying ? "Pause" : "Play"}
-          </button>
+          <div className="carousel-floor" aria-hidden="true" />
+        </section>
+      </div>
 
-          <span className="carousel-counter" aria-live="polite">
-            {counter}
-          </span>
-        </div>
-      </section>
+      {/* Mobile project stack: swipe, tap to flip */}
+      <div className="md:hidden mt-12 mb-16 px-2">
+        <MobileProjects projects={projects} />
+      </div>
     </>
   );
 };

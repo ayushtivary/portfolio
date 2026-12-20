@@ -1,0 +1,196 @@
+/* Skills desktop: 3D entrance, hover tilt and a floating hero with orbit rings */
+
+/* Entrance: each card swings in from its side and settles flat */
+.skill-enter {
+  opacity: 0;
+  transform: perspective(900px) rotateY(var(--rot, 0deg)) translateX(var(--x, 0px));
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    opacity 0.8s ease-out var(--d, 0ms);
+}
+
+.skill-enter.is-in {
+  opacity: 1;
+  transform: perspective(900px) rotateY(0deg) translateX(0px);
+}
+
+/* Card: lifts toward the viewer on hover; the icon pops out in depth */
+.skill-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease-out, box-shadow 0.3s, border-color 0.3s;
+  will-change: transform;
+}
+
+.skill-card:hover {
+  box-shadow: 0 24px 40px -20px rgba(34, 211, 238, 0.5);
+}
+
+.skill-card__icon {
+  transform: translateZ(28px);
+  transition: transform 0.4s ease-out;
+}
+
+.skill-card:hover .skill-card__icon {
+  transform: translateZ(48px);
+}
+
+/* Light layer: spotlight that follows the pointer and a sweep on hover */
+.skill-card__fx {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skill-card__fx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.2), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.skill-card__fx::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  transform: skewX(-20deg);
+}
+
+.skill-card:hover .skill-card__fx::before {
+  opacity: 1;
+}
+
+.skill-card:hover .skill-card__fx::after {
+  animation: skill-sweep 1s ease-out;
+}
+
+@keyframes skill-sweep {
+  to { left: 130%; }
+}
+
+/* Ping: a ring pulses out from the logo on hover */
+.skill-card__icon::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(34, 211, 238, 0.6);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skill-card:hover .skill-card__icon::after {
+  animation: skill-ping 1.6s ease-out infinite;
+}
+
+@keyframes skill-ping {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Idle motion: cards bob gently and a light band loops across them.
+   Uses the `translate` property so it never clashes with the hover tilt. */
+.skill-card--idle {
+  animation: skill-bob 5s ease-in-out infinite;
+  animation-delay: var(--bob-d, 0ms);
+}
+
+.skill-card__fx::after {
+  animation: skill-sweep-loop 6s ease-in-out infinite;
+  animation-delay: var(--bob-d, 0ms);
+}
+
+@keyframes skill-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+@keyframes skill-sweep-loop {
+  0%, 55% { left: -75%; }
+  100% { left: 130%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card--idle,
+  .skill-card__fx::after {
+    animation: none;
+  }
+}
+
+/* Hero: orbit rings and a floating, slowly turning logo */
+.skill-hero {
+  position: relative;
+  width: 16rem;
+  height: 16rem;
+  transform-style: preserve-3d;
+}
+
+.skill-ring {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  transform: rotateX(72deg);
+  animation: skill-orbit 12s linear infinite;
+}
+
+.skill-ring--b {
+  inset: -22%;
+  border-style: dashed;
+  border-color: rgba(103, 232, 249, 0.25);
+  animation: skill-orbit-rev 18s linear infinite;
+}
+
+@keyframes skill-orbit {
+  from { transform: rotateX(72deg) rotateZ(0deg); }
+  to { transform: rotateX(72deg) rotateZ(360deg); }
+}
+
+@keyframes skill-orbit-rev {
+  from { transform: rotateX(72deg) rotateZ(60deg); }
+  to { transform: rotateX(72deg) rotateZ(-300deg); }
+}
+
+.skill-hero__img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.35));
+  animation: skill-float 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes skill-float {
+  0%, 100% { transform: translateY(0) rotateY(-12deg); }
+  50% { transform: translateY(-14px) rotateY(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-enter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .skill-ring,
+  .skill-ring--b,
+  .skill-hero__img {
+    animation: none;
+  }
+  .skill-card,
+  .skill-card__icon {
+    transition: none;
+  }
+  .skill-card:hover .skill-card__fx::after,
+  .skill-card:hover .skill-card__icon::after {
+    animation: none;
+  }
+}
