@@ -1,37 +1,36 @@
 export const about =
-  "Full-Stack Engineer with 4+ years of professional experience architecting and delivering scalable, high-performance web applications. I bring advanced expertise in React, Angular, Node.js, and TypeScript, with a strong emphasis on system design, secure coding, and front-end performance optimization. Across every project, I have led the development of modular UI architectures, enforced clean code standards through rigorous code reviews, and driven measurable improvements in load times and application reliability. I am equally committed to team growth — having mentored multiple developers — and thrive in Agile environments where collaboration and technical excellence go hand in hand.";
+  "Full stack software engineer with 4.5 years full-time (5.5 including an internship) at Gemini Solutions, working mainly in React, Next.js, Node.js and Redux. I build features across the stack, use AI tools like GitHub Copilot every day to move faster on coding, debugging and docs, and break down complex requirements and production issues. I have added JWT login, role-based access and data encryption, fixed OWASP findings such as XSS, CSRF and injection, and mentor 5+ developers through code reviews and pair programming.";
+
 export const angularText =
-  "Advanced Angular developer with 4+ years building enterprise applications. Expert in component architecture, reactive forms, RxJS, lazy loading, and change detection optimization. Strong advocate for code quality through reviews and mentoring."
+  "Experienced Angular developer with 2+ years building enterprise apps in TypeScript and RxJS, with lazy loading, code-splitting and change-detection tuning.";
 export const pythonText =
-  "Python backend developer with FastAPI expertise. Specialized in secure coding, API integration, application security testing, and AWS Secrets Manager for protected backend services."
+  "Also worked with Python, including backend work with FastAPI and secure coding practices.";
 export const awstext =
-  "AWS specialist with hands-on expertise in S3, EC2, Route 53, and Secrets Manager. Proven track record designing secure, scalable cloud infrastructure for production applications."
+  "AWS, Docker and Vercel for deployment, with Webpack for builds and AWS Secrets Manager for secure credentials.";
 export const reactText =
-  "Advanced React developer with expertise in hooks, Redux, Context API, and performance optimization. Proficient in memoization, code-splitting, lazy loading, and building scalable component libraries."
+  "React developer skilled in Next.js (SSR), Redux, Zustand, Context API, hooks, TypeScript and Tailwind CSS, with Jest and React Testing Library for tests.";
 export const gitText =
-  "Advanced Git practitioner with mastery in branching strategies, rebasing, conflict resolution, and multi-team workflows. Committed to maintaining clean commit histories and industry best practices."
+  "Git and GitHub Actions for version control, branching, code reviews and CI/CD pipelines.";
 export const nodeTextmessage =
-  "Proficient Node.js developer building RESTful APIs and GraphQL endpoints with Express.js. Skilled in async programming, middleware design, and secure backend-frontend integration."
+  "Node.js, Express.js and NestJS for REST and GraphQL APIs, with PostgreSQL, MySQL, MongoDB and Redis for data.";
+
 export const exp =
-  "Since 2021, I have been working as a Software Engineer at Gemini Solutions Pvt. Ltd., contributing to high-impact enterprise products built on React and Angular. Over this period, I have taken ownership of front-end architecture decisions, implemented secure authentication systems, and consistently delivered performance-optimized, production-ready code. I have conducted in-depth code reviews to uphold quality and consistency, led knowledge-sharing sessions for the team, and mentored junior developers — helping them grow into confident, independent contributors. This role has strengthened both my technical depth and my ability to lead, collaborate, and deliver under real-world engineering constraints.";
+  "Since July 2021 at Gemini Solutions Pvt. Ltd., Gurugram, I have built and maintained 4+ production web apps, mostly in React, Next.js and Node.js, from feature development through release. I cut page load time by 40% and improved app performance by 30% with code-splitting, lazy loading and render optimization, and set up a shared React component library with Redux state that cut new-screen build time by about 25%. I use AI tools daily, which cut my boilerplate time by about 35%. I work with product, design and backend teams in Scrum sprints, write the technical docs for what I ship, and mentor developers.";
+
 export const cyber =
-  "Architected and developed Angular and TypeScript applications for a cybersecurity platform, implementing advanced features including role-based access control (RBAC), multi-timezone support, a custom code editor, and real-time data streams. Led comprehensive security testing initiatives to identify and remediate vulnerabilities, maintained strict adherence to Agile workflows and Git branching strategies, and mentored junior engineers in front-end best practices and secure development techniques.";
-export const V2 =
-  "Delivered a responsive, Bootstrap-powered Angular application for a client-facing connectivity platform, engineering optimized UI components and seamless cross-device experiences. Managed client change requests with precision, maintaining strict delivery timelines while ensuring code quality through disciplined Git version control and collaborative development practices.";
-export const python =
-  "Contributed as a backend engineer on a Python and FastAPI application, implementing secure coding practices and conducting rigorous security testing to harden the service. Integrated AWS Secrets Manager to protect sensitive credentials and configuration data, achieving a 30% reduction in codebase complexity while significantly improving the application's overall security posture and reliability.";
+  "Built enterprise Angular and TypeScript apps with RxJS, making them 25-40% faster with lazy loading, code-splitting and change-detection tuning. Shipped a reusable UI library so new features went out faster, and added JWT login, role-based access and data encryption, fixing OWASP findings including XSS, CSRF and injection.";
+export const agentPortal =
+  "Built the portal from scratch in React, Node.js and TypeScript, including login and payments. Redux state and a shared component setup cut UI integration work between teams by 40%.";
+export const doctorPayout =
+  "Rewrote the payout module in React and TypeScript with Webpack, using code-splitting and dynamic imports. It now runs 35% faster.";
+export const reelCinema =
+  "Full-stack booking app built with React, Node.js, Redux and PostgreSQL. Includes Stripe payments, response caching and tuned SQL queries, and handles peak-hour traffic with a PageSpeed score above 70.";
 export const reactFoodApp =
   "Built a full-featured food ordering application using React, applying advanced patterns including custom hooks, Redux for global state management, and memoization for optimal rendering performance. Integrated multiple third-party APIs and implemented a responsive UI, resulting in a 30% improvement in application responsiveness and an engaging end-user experience.";
 export const reactNetflixGpt =
   "Engineered a feature-rich Netflix clone powered by the TMDB API, integrating Google Gemini's AI capabilities to deliver intelligent content recommendations and enhanced user interaction. Applied Redux for scalable state management, leveraged custom hooks and the Context API for clean data flow, and implemented code optimization and memoization strategies to ensure a seamless, high-performance experience.";
 export const reactPortfolio =
   "Designed and developed a high-performance portfolio website using React and Tailwind CSS, featuring a modern UI/UX with dynamic canvas-based visual elements. Applied advanced React optimization techniques — including memoization, efficient component composition, and refined state management — achieving a 40% performance improvement across a wide range of devices and screen sizes.";
-export const agentPortal =
-  "Architected and built a scalable agent portal from the ground up using React and Node.js, establishing a reusable component library and standardized state management patterns that improved cross-team consistency and reduced integration overhead. Leveraged GitHub Copilot to streamline boilerplate generation and scaffolding, accelerating development velocity by 35% while maintaining high code quality standards.";
-export const doctorPayout =
-  "Re-architected a high-traffic doctor payout module using React, TypeScript, and Webpack, introducing code-splitting and dynamic imports that delivered a 35% improvement in load performance. Designed a scalable, modular UI system to enforce visual consistency and maintainability across the application, producing a clean and well-typed TypeScript codebase optimized for long-term scalability.";
-export const reelCinema =
-  "Developed a full-stack movie booking platform using React, Node.js, Redux, and PostgreSQL, delivering a seamless end-to-end booking experience. Achieved a PageSpeed score of 70+, implemented secure payment integration with server-side caching, and designed RESTful backend APIs architected to handle high volumes of concurrent users reliably.";  
 export const foodAppLink = "https://github.com/ayushtivary/food-app";
 export const portfolioAppLink = "https://github.com/ayushtivary/portfolio";
 

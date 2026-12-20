@@ -1,39 +1,34 @@
 import React from "react";
 import { about } from "../Utils/constants";
-import img from "../Assests/photo_linkedin.png";
+import img from "../Assests/profile.jpeg";
 const Home = () => {
   const aboutText = about;
 
   return (
-    <div className="min-h-screen w-full flex justify-center items-center py-20">
-      <div className="w-11/12 max-w-4xl">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent mb-3">
-            About Me
-          </h1>
-          <div className="h-1 w-20 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto rounded-full" />
-        </div>
-
-        {/* Content Container */}
-        <div className="relative">
-          {/* Profile Image */}
-          <div className="flex justify-center mb-8">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full blur-xl opacity-30" />
-              <img
-                className="w-48 h-48 rounded-full object-cover border-2 border-cyan-500/40 relative z-10"
-                src={img}
-                alt="profile"
-              />
-            </div>
+    <div>
+      <div className="flex justify-center items-center mt-[18%] ">
+        <div className="relative w-8/12 h-[30rem]">
+          <div className="-top-[40%] absolute animate-slide-in justify-center items-center text-center w-full  mt-3 bg-slate-900 py-3 bg-opacity-35 rounded-full">
+            <h1 className=" text-cyan-300 font-semibold text-3xl tracking-tight z-10">
+              A Little About Myself
+            </h1>
           </div>
 
-          {/* About Card */}
-          <div className="bg-slate-900/50 backdrop-blur-xl border border-cyan-500/20 rounded-2xl p-10 shadow-2xl hover:border-cyan-500/40 transition-all duration-300">
-            <p className="text-lg text-gray-200 leading-relaxed text-center font-light tracking-wide">
-              {aboutText}
-            </p>
+          {/* Profile section*/}
+          <div className="justify-center items-center text-center ">
+            <img
+              className="w-30 h-40 rounded-full absolute justify-center -top-[20%] left-[42%] z-20 opacity-80"
+              src={img}
+              alt="profile"
+            />
+          </div>
+          <div className="absolute animate-slide-in inset-0 flex flex-col justify-center items-center px-6 md:px-16 bg-slate-900 bg-opacity-60 shadow-2xl shadow-cyan-900/20 rounded-2xl border border-cyan-400/20 backdrop-blur-sm overflow-scroll">
+            {/* About Section */}
+            <div className="w-full relative overflow-y-auto break-words">
+              <h3 className="text-xl md:text-2xl leading-relaxed text-slate-300 text-left font-normal">
+                {aboutText}
+              </h3>
+            </div>
           </div>
         </div>
       </div>

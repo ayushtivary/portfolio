@@ -49,3 +49,32 @@ body {
 }
 
 */
+
+/* Typography and base theme */
+html,
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e2e8f0;
+  background-color: #020617;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+  font-feature-settings: "cv11", "ss01";
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Outfit", "Inter", sans-serif;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+h1 {
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: #ffffff;
+}

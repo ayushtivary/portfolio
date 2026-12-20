@@ -44,22 +44,23 @@
     transform: rotate(360deg);
   }
 }
-/* General styling */
+
+/* 3D project carousel */
 .carousel-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 100vh;
-  perspective: 1000px; /* Enables 3D perspective */
+  perspective: 1000px;
 }
 
 .carousel {
   position: relative;
-  width: 400px;
-  height: 40rem;
+  width: 320px;
+  height: 24rem;
   transform-style: preserve-3d;
-  transition: transform 1s ease; /* Smooth rotation */
+  transition: transform 1s ease;
 }
 
 .carousel__face {
@@ -69,99 +70,130 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  backface-visibility: hidden; /* Hides the back side of the card */
+  backface-visibility: hidden;
   transform-style: preserve-3d;
   transform-origin: center;
-  transform: rotateY(0deg) translateZ(300px); /* Front face */
 }
 
 .card {
-  width:90rem;
-  height: 550px;
-  background: rgba(0, 0, 0, 0.8);
+  width: 20rem;
+  height: 22rem;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  backdrop-filter: blur(6px);
   border-radius: 10px;
-  margin: 45px;
   color: white;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   text-align: center;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.12), 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .card-title {
-  font-size: 1.5rem;
+  font-size: 1rem;
   margin-bottom: 10px;
 }
 
 .card-description {
-  font-size: 1rem;
   padding: 10px;
+  overflow-y: auto;
 }
 
-/* Placing cards at different angles for 3D effect */
-.carousel__face:nth-child(1) {
-  transform: rotateY(0deg) translateZ(300px);
+/* Carousel controls and states */
+.carousel-container:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.6);
+  outline-offset: 8px;
+  border-radius: 16px;
 }
 
-.carousel__face:nth-child(2) {
-  transform: rotateY(60deg) translateZ(300px);
+.card {
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.carousel__face:nth-child(3) {
-  transform: rotateY(120deg) translateZ(300px);
+.card.is-active {
+  border-color: rgba(34, 211, 238, 0.7);
+  box-shadow: 0 0 32px rgba(34, 211, 238, 0.25), 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
-.carousel__face:nth-child(4) {
-  transform: rotateY(180deg) translateZ(300px);
-}
-
-.carousel__face:nth-child(5) {
-  transform: rotateY(240deg) translateZ(300px);
-}
-
-.carousel__face:nth-child(6) {
-  transform: rotateY(300deg) translateZ(300px);
-}
-
-/* Controls for rotating the carousel */
-.controls {
-  margin-top: 20px;
-}
-
-.rotate-button {
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  margin: 0 10px;
+.carousel__face {
   cursor: pointer;
 }
 
-.rotate-button:hover {
-  background-color: #0056b3;
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  color: #e2e8f0;
 }
 
-/* Skills futuristic animations */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+.carousel-btn {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: rgba(15, 23, 42, 0.7);
+  color: #67e8f9;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
-@keyframes spin-reverse {
-  from { transform: rotate(360deg); }
-  to   { transform: rotate(0deg); }
+
+.carousel-btn--wide {
+  font-size: 0.85rem;
+  font-family: "Inter", sans-serif;
 }
-@keyframes orbit-pulse {
-  0%, 100% { opacity: 0.08; transform: scale(1); }
-  50%       { opacity: 0.2;  transform: scale(1.04); }
+
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
+  background: rgba(34, 211, 238, 0.15);
+  border-color: rgba(34, 211, 238, 0.8);
+  outline: none;
 }
-@keyframes icon-pulse {
-  0%, 100% { box-shadow: 0 0 8px rgba(34,211,238,0.3); }
-  50%       { box-shadow: 0 0 22px rgba(34,211,238,0.7); }
+
+.carousel-dots {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
 }
-.animate-spin-slow       { animation: spin-slow    12s linear infinite; }
-.animate-spin-reverse    { animation: spin-reverse 18s linear infinite; }
-.skill-orbit-pulse       { animation: orbit-pulse  3s ease-in-out infinite; }
-.skill-icon-pulse        { animation: icon-pulse   2.5s ease-in-out infinite; }
+
+.carousel-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(148, 163, 184, 0.5);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.carousel-dot:hover {
+  background: rgba(103, 232, 249, 0.8);
+}
+
+.carousel-dot.is-active {
+  background: #22d3ee;
+  transform: scale(1.4);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+}
+
+.carousel-counter {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  color: #67e8f9;
+  min-width: 4.5rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel,
+  .carousel-dot,
+  .carousel-btn,
+  .card {
+    transition: none;
+  }
+}

@@ -8,25 +8,26 @@ import Footer from "./Footer";
 
 const Body = () => {
   return (
-    <div className="h-screen w-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-y-auto overflow-x-hidden">
-  <div className="overflow-y-visible pointer-events-none"> {/* Add pointer-events-none here */}
-    <ParticleBackground />
-  </div>
-  
-  <div className="block lg:hidden text-blue-200 mt-5 p-4 align-middle text-center text-2xl">
-    <h1>Coming soon for Mobile and Tablets</h1>
-    <h1 className="mt-10">Please visit my website on laptop or desktop</h1>
-  </div>
-
-  <div className="hidden lg:block ">
-    <Home />
-    <Skills />
-    <Experience />
-    <Project />
-    <Footer />
-  </div>
-</div>
-
+    <div className="h-screen w-screen bg-slate-950 overflow-x-auto overflow-y-auto scrollbar-hidden">
+      <div>
+        <ParticleBackground />
+      </div>
+      <div className="relative z-10">
+      <section id="about" className="scroll-mt-10">
+        <Home />
+      </section>
+      <section id="skills" className="scroll-mt-10">
+        <Skills />
+      </section>
+      <section id="experience" className="scroll-mt-10">
+        <Experience />
+      </section>
+      <section id="projects" className="scroll-mt-10">
+        <Project />
+      </section>
+      <Footer />
+      </div>
+    </div>
   );
 };
 

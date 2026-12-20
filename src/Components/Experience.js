@@ -63,8 +63,8 @@ const Experience = () => {
                 : "-translate-x-full opacity-0"
             } text-center items-center `}
           >
-            <div className="-top-[40%] w-full absolute animate-slide-in justify-center items-center bg-black py-3 bg-opacity-80 rounded-full">
-              <h1 className="  text-yellow-400 font-bold text-3xl z-10">
+            <div className="-top-[40%] w-full absolute animate-slide-in justify-center items-center text-center mt-3 bg-slate-900 py-3 bg-opacity-35 rounded-full">
+              <h1 className=" text-cyan-300 font-semibold text-3xl tracking-tight z-10">
                 Professional Experience
               </h1>
             </div>
@@ -79,17 +79,16 @@ const Experience = () => {
                   : "translate-x-full opacity-0"
               } text-center items-cente`}
             >
-              <div className="-top-[40%] w-full absolute animate-slide-in justify-center items-center text-center mt-[13%]  bg-black bg-opacity-80 shadow-lg rounded-2xl">
+              <div className="-top-[40%] w-full absolute animate-slide-in justify-center items-center text-center mt-[13%]  bg-slate-900 bg-opacity-60 shadow-2xl shadow-cyan-900/20 rounded-2xl border border-cyan-400/20 backdrop-blur-sm">
                 <img
                   className="w-30 h-40 px-[15%] py-2 justify-center text-center items-center"
                   src={geminilogo}
                   alt="gemlogo"
                 />
-                <h1 className="text-3xl text-cyan-100 font-bold mt-3 pt-3 text-center px-3">
-                  2021 - Present
+                <h1 className="text-xl text-cyan-200 font-semibold tracking-wide p-3 text-center">
+                  Jul 2021 - Present
                 </h1>
-                <h1 className=" text-2xl text-gray-300 p-10 font-poppins text-justify space-x-6 ">
-                {/* font-poppins text-base text-gray-300 px-20 text-justify overflow-y-auto text-ellipsis break-words */}
+                <h1 className="text-lg md:text-xl leading-relaxed text-slate-300 p-10 text-left font-normal">
                   {aboutText}
                 </h1>
               </div>
